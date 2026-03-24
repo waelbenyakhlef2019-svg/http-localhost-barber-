@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Réservation</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color:white;
+}
+
+/* CONTAINER */
+.container {
+    max-width:420px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* BARBER CARD */
+.barber {
+    background:#1c1c1c;
+    border-radius:15px;
+    overflow:hidden;
+    margin-bottom:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.barber img {
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.barber-info {
+    padding:15px;
+}
+
+.barber-info h2 {
+    margin:0;
+    color:#f5c518;
+}
+
+.barber-info p {
+    margin:5px 0;
+    color:#ccc;
+}
+
+/* FORM */
+.form {
+    background:white;
+    color:black;
+    border-radius:15px;
+    padding:20px;
+}
+
+/* INPUT */
+input, select {
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#f5c518;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#d4a90f;
+}
+
+/* BACK */
+.back {
+    text-align:center;
+    margin-top:15px;
+    color:#aaa;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- BARBER -->
+<div class="barber">
+    <img id="img" src="">
+    <div class="barber-info">
+        <h2 id="name"></h2>
+        <p>📍 <span id="address"></span></p>
+        <p>📞 <span id="phone"></span></p>
+        <p>💈 <span id="service"></span></p>
+    </div>
+</div>
+
+<!-- FORM -->
+<div class="form">
+<form id="form">
+    <input type="text" id="nom" placeholder="Nom" required>
+    <input type="text" id="prenom" placeholder="Prénom" required>
+    <input type="tel" id="tel" placeholder="Téléphone" required>
+
+    <select id="serviceSelect">
+        <option>Coupe</option>
+        <option>Barbe</option>
+        <option>Coupe + Barbe</option>
+    </select>
+
+    <input type="date" id="date" required>
+    <input type="time" id="time" required>
+
+    <button type="submit">Réserver maintenant</button>
+</form>
+</div>
+
+<div class="back" onclick="goBack()">⬅ Retour</div>
+
+</div>
+
+<script>
+// PARAMS
+let params = new URLSearchParams(window.location.search);
+
+let name = params.get("name");
+let phone = params.get("phone");
+let address = params.get("address");
+let service = params.get("service");
+let image = params.get("image") || "https://images.unsplash.com/photo-1588776814546-ec7e5f4c7c3f";
+
+// SHOW
+document.getElementById("name").innerText = name;
+document.getElementById("phone").innerText = phone;
+document.getElementById("address").innerText = address;
+document.getElementById("service").innerText = service;
+document.getElementById("img").src = image;
+
+// SAVE
+document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let reservation = {
+        shop: name,
+        nom: document.getElementById("nom").value,
+        prenom: document.getElementById("prenom").value,
+        tel: document.getElementById("tel").value,
+        service: document.getElementById("serviceSelect").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value
+    };
+
+    let data = JSON.parse(localStorage.getItem("reservations")) || [];
+    data.push(reservation);
+    localStorage.setItem("reservations", JSON.stringify(data));
+
+    alert("✅ Réservation enregistrée !");
+    this.reset();
+});
+
+// BACK
+function goBack(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

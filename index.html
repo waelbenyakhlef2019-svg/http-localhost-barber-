@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Barber App</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #111, #444);
+}
+
+/* MAP */
+#map {
+    height:100vh;
+}
+
+/* HEADER */
+.header {
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:1000;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* ADMIN BUTTON */
+.admin-btn {
+    position:absolute;
+    top:10px;
+    left:10px;
+    z-index:1000;
+    padding:10px 15px;
+    background:white;
+    color:black;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* POPUP STYLE */
+.leaflet-popup-content-wrapper {
+    border-radius:15px;
+    padding:10px;
+}
+
+/* CARD */
+.card {
+    text-align:center;
+}
+
+.card img {
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card h3 {
+    margin:5px 0;
+}
+
+.btn {
+    margin-top:10px;
+    padding:10px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">💈 Barber Finder</div>
+
+<button class="admin-btn" onclick="goAdmin()">📋</button>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+// MAP
+var map = L.map('map').setView([36.8065, 10.1815], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+// DATA
+var shops = [
+{
+    name:"Barber A",
+    lat:36.8065,
+    lng:10.1815,
+    phone:"11111111",
+    address:"Tunis Centre",
+    service:"Coupe + Barbe",
+    image:"https://images.unsplash.com/photo-1588776814546-ec7e5f4c7c3f"
+},
+{
+    name:"Barber B",
+    lat:36.81,
+    lng:10.27,
+    phone:"22222222",
+    address:"Lac 1",
+    service:"Coupe moderne",
+    image:"https://images.unsplash.com/photo-1599351431202-1e0f0137899a"
+},
+{
+    name:"Barber C",
+    lat:36.86,
+    lng:10.19,
+    phone:"33333333",
+    address:"Ariana",
+    service:"Fade + Design",
+    image:"https://images.unsplash.com/photo-1605497788044-5a32c7078486"
+}
+];
+
+// MARKERS
+shops.forEach(shop => {
+
+let marker = L.marker([shop.lat, shop.lng]).addTo(map);
+
+// POPUP DESIGN
+let popupContent = `
+<div class="card">
+    <img src="${shop.image}">
+    <h3>${shop.name}</h3>
+    <p>📍 ${shop.address}</p>
+    <p>💈 ${shop.service}</p>
+    <button class="btn" onclick="goReserve('${shop.name}','${shop.phone}','${shop.address}','${shop.service}')">
+        Réserver
+    </button>
+</div>
+`;
+
+marker.bindPopup(popupContent);
+
+});
+
+// REDIRECT
+function goReserve(name, phone, address, service){
+    let url = `home.html?name=${encodeURIComponent(name)}
+&phone=${encodeURIComponent(phone)}
+&address=${encodeURIComponent(address)}
+&service=${encodeURIComponent(service)}`;
+    window.location.href = url;
+}
+
+// ADMIN
+function goAdmin(){
+    window.location.href = "admin.html";
+}
+</script>
+
+</body>
+</html>

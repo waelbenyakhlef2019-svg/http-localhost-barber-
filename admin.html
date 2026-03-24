@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+
+<style>
+body { font-family:Arial; padding:20px; }
+
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td {
+    border:1px solid black;
+    padding:10px;
+}
+
+button {
+    margin-top:10px;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📋 Réservations</h1>
+
+<table>
+<thead>
+<tr>
+<th>Salon</th>
+<th>Nom</th>
+<th>Prénom</th>
+<th>Téléphone</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="data"></tbody>
+</table>
+
+<button onclick="clearData()">🗑️ Supprimer tout</button>
+
+<script>
+function loadData() {
+    let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+    let table = document.getElementById("data");
+    table.innerHTML = "";
+
+    reservations.forEach(r => {
+        table.innerHTML += `
+        <tr>
+            <td>${r.shop}</td>
+            <td>${r.nom}</td>
+            <td>${r.prenom}</td>
+            <td>${r.tel}</td>
+            <td>${r.date}</td>
+        </tr>
+        `;
+    });
+}
+
+function clearData() {
+    localStorage.removeItem("reservations");
+    loadData();
+}
+
+loadData();
+</script>
+
+</body>
+</html>
